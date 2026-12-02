@@ -1,8 +1,16 @@
 Admonitions & Containers
 ========================
 
+Callout admonitions, sidebars, conversational containers, and theme-core
+``.. stylebox::`` panels share a unified semantic color surface across HTML,
+EPUB3, and light/dark PDF builds.
+
 Built-in Admonitions
 --------------------
+
+Standard Sphinx admonitions map directly to the active theme's semantic
+palette tokens so info, success, warning, and danger states maintain legible
+contrast across every surface.
 
 .. note:: Standard Note
 
@@ -47,6 +55,9 @@ Built-in Admonitions
 Nested Admonitions
 ^^^^^^^^^^^^^^^^^^
 
+Multi-step runbooks often nest notes and tips inside outer warning callouts;
+themes darken or lighten nested content surfaces subtly to preserve hierarchy.
+
 .. warning:: Rolling Upgrade Sequence
 
    Drain active edge connections before restarting workers.
@@ -61,6 +72,10 @@ Nested Admonitions
 
 Generic & Named Containers
 --------------------------
+
+In addition to built-in admonitions, themes style rubrics, topic cards,
+floating sidebars, and semantic container classes such as monospace log panels
+and alternating dialog speakers.
 
 .. rubric:: Standalone Rubric Header
 
@@ -83,6 +98,9 @@ Generic & Named Containers
 
    Highlighted section container drawing visual focus to release criteria.
 
+Dialogue-style containers align left and right participants clearly during
+incident postmortems and design reviews.
+
 .. container:: alice
 
    Have you verified the failover drills on ``eu-central-1``?
@@ -98,15 +116,25 @@ Generic & Named Containers
 Universal Stylebox (``doxtr-theme-core``)
 -----------------------------------------
 
-Easy
-^^^^
+While generic ``.. container::`` blocks rely on raw CSS or LaTeX names,
+``.. stylebox::`` provides a theme-portable directive supporting titles,
+semantic tones, custom classes, cross-link targets, and titleless banners.
+
+Baseline Callout Panel
+^^^^^^^^^^^^^^^^^^^^^^
+
+With no extra options beyond its layout style, ``.. stylebox:: default``
+renders a balanced panel using the active theme's default surface tokens.
 
 .. stylebox:: default
 
    Default stylebox without extra options.
 
-Medium
-^^^^^^
+Titled Semantic Highlight
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Adding a header title and semantic ``:tone:`` turns a highlight container into
+an unmistakable operational callout.
 
 .. stylebox:: highlight-section
    :title: Canary Deployment Guardrails
@@ -114,8 +142,12 @@ Medium
 
    Promote builds only after 30 minutes of error-free telemetry.
 
-All Bells & Whistles
-^^^^^^^^^^^^^^^^^^^^
+Framed and Titleless Full-Option Panels
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Combining custom CSS hooks, reference labels, nested lists, and the ``:notitle:``
+flag exercises the complete ``.. stylebox::`` parameter surface for both rich
+structured blocks and sleek inline banners.
 
 .. stylebox:: folder
    :title: Multi-Region Failover State

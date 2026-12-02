@@ -4,6 +4,9 @@ Tables, Lists & Code
 Standard Tables
 ---------------
 
+Simple, grid, and list tables showcase header contrast bands, alternating
+row shading, cell alignment, and automatic column sizing across page widths.
+
 Simple Table
 ^^^^^^^^^^^^
 
@@ -46,6 +49,9 @@ List Table
 Lists
 -----
 
+Nested bulleted, enumerated, and definition lists illustrate indentation guides
+and spacing between compact and multi-paragraph items.
+
 - Top-level service checks
 
   1. Verify TLS certificate chain
@@ -58,6 +64,9 @@ Definition List
 
 Code Blocks
 -----------
+
+Syntax-highlighted listings exercise header ribbons, language icons, line
+numbers, and emphasized source lines across Python, shell, and JSON snippets.
 
 .. code-block:: python
    :caption: policy/evaluator.py
@@ -84,6 +93,9 @@ Code Blocks
 
 Figures & Light/Dark Image Swap
 -------------------------------
+
+Raster figures pair centered captions with automatic ``_dark`` asset
+substitution when dark mode is active.
 
 .. figure:: ../data/latency_benchmark.png
    :alt: Meridian P99 request latency chart across services

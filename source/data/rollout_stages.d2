@@ -1,0 +1,14 @@
+direction: right
+
+layers: {
+  canary: {
+    ingress: "Edge POP"
+    canary_pool: "Canary Cohort"
+    ingress -> canary_pool: "5% traffic"
+  }
+  production: {
+    ingress: "Edge POP"
+    prod_pool: "GA Fleet"
+    ingress -> prod_pool: "100% traffic"
+  }
+}

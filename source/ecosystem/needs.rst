@@ -1,8 +1,15 @@
 ``sphinx-needs``
 ================
 
-Easy
-----
+Traceable engineering requirements, technical specifications, architecture
+decisions, and risk registers link directly into ``doxtr-xlink`` entries and
+roll up into automated traceability matrices.
+
+Core Requirement Capture
+------------------------
+
+A minimal ``.. req::`` item records an identifier and status in prose without
+requiring custom attributes or cross-links.
 
 .. req:: Stateless Edge Routing
    :id: REQ-EDGE-01
@@ -10,8 +17,12 @@ Easy
 
    Gateway nodes must remain stateless across rolling restarts.
 
-Medium
-------
+Linked Specifications and External References
+---------------------------------------------
+
+Technical specifications refine parent requirements via ``:links:``, categorize
+components with tags, and resolve external reference keys cleanly using
+``:xlink:``.
 
 .. spec:: EdDSA JWT Verification
    :id: SPEC-AUTH-02
@@ -22,8 +33,12 @@ Medium
 
    All external requests verify Ed25519 signatures locally from cached JWKS keys.
 
-All Bells & Whistles
---------------------
+Architecture Decisions, Risk Registers, and Rollups
+---------------------------------------------------
+
+Complete traceability chains pair architectural decisions and mitigated risks
+with automated ``.. needtable::`` catalogs and ``.. needpie::`` status
+visualizations.
 
 .. decision:: Adopt Dual-Palette Design Tokens
    :id: DEC-UI-03
@@ -45,6 +60,7 @@ All Bells & Whistles
 .. needtable::
    :columns: id, title, type, status, tags
    :style: table
+   :sort: id
 
 .. needpie:: Needs by Status
    :labels: Open, In Progress, Implemented, Mitigated

@@ -25,6 +25,9 @@ and opening cadence :chord:`Cmaj7` in :key:`C` (:roman:`IV`).
 Service Configuration
 ---------------------
 
+Typed route policies and health checks pair captioned Python listings with
+terminal command blocks.
+
 .. code-block:: python
    :caption: gateway/router.py
    :linenos:
@@ -48,6 +51,9 @@ Service Configuration
 Budget & Deliverables Overview
 ------------------------------
 
+Computed cost columns, clickable ``xlink`` references, total rows, and
+row-level semantic tones combine inside a unified deliverables ledger.
+
 .. smart-table:: Meridian Q1 Deliverables
    :file: data/deliverables.csv
    :filter: Tags=!deprecated
@@ -59,6 +65,9 @@ Budget & Deliverables Overview
 
 Tracked Engineering Work
 ------------------------
+
+Engineering action items and linked requirements surface priority badges,
+progress bars, and traceability metadata side by side.
 
 .. doto:: Harden Edge Token Rotation
    :id: SHOW-101
@@ -83,6 +92,8 @@ Tracked Engineering Work
 
 Service Architecture
 --------------------
+
+Paired light and dark D2 diagrams swap automatically with the active theme.
 
 .. d2:: data/service_flow.d2
    :caption: Meridian Service Mesh Data Flow

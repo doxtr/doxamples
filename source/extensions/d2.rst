@@ -1,8 +1,14 @@
 ``doxtr-d2``
 ============
 
-Easy
-----
+Declarative architecture diagrams compile cleanly into crisp inline vector or
+raster graphics while adapting automatically to the active light or dark theme.
+
+Minimal Inline Sequence
+-----------------------
+
+At its simplest, ``.. d2::`` accepts an inline diagram body with no options at
+all, turning a three-line service interaction into an embedded figure.
 
 .. d2::
 
@@ -10,20 +16,68 @@ Easy
    gateway -> worker: dispatch RPC
    worker -> gateway: 200 OK
 
-Medium
-------
+Sketched Cluster Layout
+-----------------------
+
+As topologies grow, referencing an external ``.d2`` source file keeps layout
+tuning separate from narrative prose. Switching to the ``elk`` layout engine,
+enabling hand-drawn sketch strokes, tightening outer padding, and attaching a
+numbered caption frame the zone mesh clearly.
 
 .. d2:: ../data/mesh.d2
    :layout: elk
    :sketch: true
+   :pad: 60
    :width: 75%
    :align: center
+   :alt: Meridian Cluster Zone Mesh in hand-drawn ELK layout
    :caption: Cluster Zone Mesh (Sketch + ELK Layout)
 
-All Bells & Whistles
---------------------
+Explicit Theme Pairing and Static Export Control
+------------------------------------------------
+
+Production architecture references often lock explicit D2 light and dark theme
+IDs alongside deterministic scale, centering, custom CSS classes, and cross-link
+anchors so diagrams remain visually uniform across PDF, EPUB, and HTML builds.
 
 .. d2:: ../data/service_flow.d2
+   :theme: 0
+   :dark_theme: 200
+   :layout: dagre
+   :pad: 40
+   :sketch: false
+   :scale: 1.0
+   :center: true
    :width: 90%
    :align: center
-   :caption: Meridian Data Flow (Light & Dark Paired Diagram)
+   :alt: Meridian gateway-to-worker service flow across light and dark schemes
+   :class: meridian-d2-full
+   :name: d2-service-flow-full
+   :caption: Meridian Data Flow (Explicit Theme Pairing & Scaling)
+
+Multi-Board Selection and Animated Sequences
+--------------------------------------------
+
+Multi-board D2 files group staged rollout views in a single source document.
+Selecting a specific board with ``:target:`` and forcing a static format
+extracts an individual stage for print or reference cards, while targeting every
+board with ``:animate_interval:`` emits an animated cycle on SVG-capable
+builders and degrades gracefully to a static frame in LaTeX PDF.
+
+.. d2:: ../data/rollout_stages.d2
+   :target: layers.canary
+   :format: png
+   :pad: 32
+   :width: 80%
+   :align: center
+   :alt: Meridian Canary Rollout Layer
+   :caption: Targeted Canary Board (Static PNG Export)
+
+.. d2:: ../data/rollout_stages.d2
+   :target: *
+   :animate_interval: 1400
+   :center: true
+   :width: 80%
+   :align: center
+   :alt: Animated Meridian Canary-to-Production Rollout Stages
+   :caption: Multi-Board Rollout Sequence (Animated SVG in HTML, Static in PDF)

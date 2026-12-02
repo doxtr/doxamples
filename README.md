@@ -2,7 +2,7 @@
 
 **Meridian Platform Showcase** — a compact, self-contained Sphinx documentation project exercising **every extension in the Doxtr ecosystem** so any Doxtr theme can render repeatable, side-by-side **HTML**, **LuaLaTeX PDF** (light & dark with margin draft stamps), and **EPUB3** visual previews.
 
-> Unlike [doxtr/dox](https://github.com/doxtr/dox), which documents how extensions work, `doxamples` focuses purely on **how documentation components look** across themes, pairing every extension with **Easy**, **Medium**, and **All Bells & Whistles** examples plus a dense [`showcase`](source/showcase.rst) page for busy-page screenshot captures.
+> Unlike [doxtr/dox](https://github.com/doxtr/dox), which documents how extensions work, `doxamples` focuses purely on **how documentation components look** across themes, pairing bespoke panda-themed part dividers (`doxtr_parts`) with progressive extension chapters that grow from minimal usage to complete parameter coverage plus a dense [`showcase`](source/showcase.rst) page for busy-page screenshot captures.
 
 ## Included Extensions & Showcase Elements
 

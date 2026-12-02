@@ -1,0 +1,6 @@
+# xlink-section-name: Operations & Runbooks
+# xlink-section-description: Production runbooks, incident response, and telemetry guides.
+
+meridian-alerts :: Alert Routing Matrix :: https://example.com/meridian/alerts :: ops
+meridian-slo :: SLO Burn-Rate Playbook :: https://example.com/meridian/slo :: ops, api
+meridian-dr :: Disaster Recovery Runbook :: https://example.com/meridian/dr :: ops, rfc:1091

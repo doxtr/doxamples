@@ -1,19 +1,29 @@
 PlantUML, Diagrams, OpenAPI & Todo
 ==================================
 
-PlantUML (``sphinxcontrib.plantuml``)
--------------------------------------
+Alongside Doxtr-authored extensions, Meridian projects bundle standard Sphinx
+tools for sequence diagrams, cloud topology icons, OpenAPI specs, and authoring
+checklists.
 
-Easy
-^^^^
+PlantUML Sequence Diagrams (``sphinxcontrib.plantuml``)
+-------------------------------------------------------
+
+Compact Inline Sequence
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Inline ``.. uml::`` blocks render quick service exchanges directly from short
+text scripts inside the document source.
 
 .. uml::
 
    Client -> Edge: GET /health
    Edge --> Client: 200 OK
 
-Medium & All Bells & Whistles (Light / Dark Swap)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Theme-Swapped Sequence Files
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+External ``.puml`` assets automatically resolve paired ``_dark.puml`` scripts
+across dark HTML, EPUB3, and LuaLaTeX PDF builds while applying figure styling.
 
 .. uml:: ../data/sequence.puml
    :caption: Token Issuance Sequence (Automatically Swaps ``_dark.puml``)
@@ -22,10 +32,16 @@ Medium & All Bells & Whistles (Light / Dark Swap)
 Cluster Architecture (``sphinx_diagrams``)
 ------------------------------------------
 
+Python-driven cloud architecture graphs render clustered infrastructure nodes
+directly from executable diagram scripts.
+
 .. diagrams:: ../data/clustered_nodes.py
 
 HTTP & OpenAPI (``sphinxcontrib.httpdomain``, ``sphinxcontrib.openapi``)
 ------------------------------------------------------------------------
+
+REST endpoint descriptions combine concise manual HTTP directives with generated
+OpenAPI specifications in the same chapter.
 
 .. http:get:: /v1/tokens/(string:tenant_id)
 
@@ -39,6 +55,9 @@ HTTP & OpenAPI (``sphinxcontrib.httpdomain``, ``sphinxcontrib.openapi``)
 
 Icons & Todo (``sphinxcontrib.icon``, ``sphinx.ext.todo``)
 ----------------------------------------------------------
+
+Inline FontAwesome glyphs highlight service capabilities in running text, while
+built-in Sphinx ``.. todo::`` notes roll into a consolidated checklist below.
 
 Status badges with FontAwesome icons:
 :icon:`fa-solid fa-shield-halved` TLS 1.3 Active |

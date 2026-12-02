@@ -4,6 +4,9 @@ Typography & Sectioning
 Heading Levels & Prose
 ----------------------
 
+Each document theme establishes a clear typographic cadence across stacked
+headings, inline emphasis styles, keyboard shortcuts, and footnotes.
+
 Section Hierarchy Demo
 ^^^^^^^^^^^^^^^^^^^^^^
 
@@ -22,6 +25,9 @@ minimal operator toil.
 Quotes, Epigraphs & Line Blocks
 -------------------------------
 
+Chapter epigraphs and structured address or metadata line blocks test serif and
+sans-serif vertical rhythm before mathematical equations appear.
+
 .. epigraph::
 
    Simplicity is prerequisite for reliability.
@@ -34,6 +40,9 @@ Quotes, Epigraphs & Line Blocks
 
 Mathematics & Glossary
 ----------------------
+
+Inline math expressions, displayed equations, and glossary definitions round
+out core Sphinx prose formatting.
 
 Inline probability density :math:`p(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}`
 and discrete latency bound:

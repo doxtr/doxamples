@@ -8,6 +8,7 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .vscode/xlink-*.code-snippets
+.vscode/xlinks.json.code-snippets
 
 # Release mirror (kept clean of agent metadata)
 master-repo/
@@ -16,3 +17,6 @@ master-repo/
 .pi/
 .agents/
 /.doto/
+
+# XLink HTML bookmark exports generated during builds
+source/bookmarks_*.html

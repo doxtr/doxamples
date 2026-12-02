@@ -4,6 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="gw-layer-notes" value="Notes" style="locked=0;" parent="0" />
         <mxCell id="gw-in" value="Client TLS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="80" y="140" width="130" height="54" as="geometry" />
         </mxCell>
@@ -12,6 +13,9 @@
         </mxCell>
         <mxCell id="gw-e1" edge="1" parent="1" source="gw-in" target="gw-edge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gw-note" value="Optional Annotation Layer" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="gw-layer-notes">
+          <mxGeometry x="290" y="230" width="150" height="44" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

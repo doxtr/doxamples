@@ -13,8 +13,8 @@ from docutils.parsers.rst import Directive
 project = "Meridian Platform"
 copyright = "2026, Meridian Engineering"
 author = "Meridian Engineering"
-version = "1.0.0"
-release = "1.0.0"
+version = "1.1.0"
+release = "1.1.0"
 
 language = "en"
 numfig = True
@@ -115,12 +115,28 @@ if _draft_enabled:
     }
 
 # ---------------------------------------------------------------------------
-# LaTeX / PDF Output
+# LaTeX / PDF Output & Part Backgrounds
 # ---------------------------------------------------------------------------
 latex_toplevel_sectioning = "part"
 latex_documents = [
     ("index", "doxamples.tex", "Meridian Platform — Theme Showcase", author, "manual"),
 ]
+
+doxtr_parts = {
+    "light": {
+        1: {"image": "assets/parts/part1_panda_showcase.png"},
+        2: {"image": "assets/parts/part2_panda_core.png"},
+        3: {"image": "assets/parts/part3_panda_extensions.png"},
+        4: {"image": "assets/parts/part4_panda_ecosystem.png"},
+    },
+    "dark": {
+        1: {"image": "assets/parts/part1_panda_showcase_dark.png"},
+        2: {"image": "assets/parts/part2_panda_core_dark.png"},
+        3: {"image": "assets/parts/part3_panda_extensions_dark.png"},
+        4: {"image": "assets/parts/part4_panda_ecosystem_dark.png"},
+    },
+}
+doxtr_image_exclude_patterns = ["part*_panda*.png"]
 
 # ---------------------------------------------------------------------------
 # Sphinx Ecosystem Extensions
@@ -247,45 +263,50 @@ class _FallbackSmartTableDirective(Directive):
         "sheet": lambda x: x,
         "cell-range": lambda x: x,
         "evaluate-formulas": lambda x: x,
-        "unmerge-fill": lambda x: x,
         "header-rows": lambda x: x,
         "header": lambda x: x,
+        "stub-columns": lambda x: x,
         "delim": lambda x: x,
         "quote": lambda x: x,
         "escape": lambda x: x,
-        "encoding": lambda x: x,
         "keepspace": lambda x: x,
+        "encoding": lambda x: x,
+        "literal-cells": lambda x: x,
+        "unmerge-fill": lambda x: x,
         "columns": lambda x: x,
-        "hide-columns": lambda x: x,
-        "sort": lambda x: x,
+        "widths": lambda x: x,
+        "width": lambda x: x,
+        "align": lambda x: x,
+        "class": lambda x: x,
+        "name": lambda x: x,
+        "compute": lambda x: x,
+        "sort-by": lambda x: x,
+        "sort-order": lambda x: x,
         "filter": lambda x: x,
         "tags": lambda x: x,
         "tags-column": lambda x: x,
         "query": lambda x: x,
-        "compute": lambda x: x,
-        "formulas": lambda x: x,
-        "total-columns": lambda x: x,
-        "total-label": lambda x: x,
-        "total-label-column": lambda x: x,
-        "summary-rows": lambda x: x,
         "period": lambda x: x,
-        "period-match": lambda x: x,
-        "calendar-file": lambda x: x,
+        "start": lambda x: x,
+        "end": lambda x: x,
         "start-column": lambda x: x,
         "end-column": lambda x: x,
         "date-column": lambda x: x,
+        "period-match": lambda x: x,
         "period-keep-undated": lambda x: x,
         "resolve-period-cells": lambda x: x,
+        "calendar-file": lambda x: x,
+        "total-columns": lambda x: x,
+        "total-label": lambda x: x,
+        "total-label-column": lambda x: x,
+        "formulas": lambda x: x,
+        "summary-rows": lambda x: x,
         "xlink-columns": lambda x: x,
         "row-tone": lambda x: x,
         "cell-tone": lambda x: x,
         "interactive": lambda x: x,
         "export": lambda x: x,
         "export-filename": lambda x: x,
-        "widths": lambda x: x,
-        "width": lambda x: x,
-        "align": lambda x: x,
-        "class": lambda x: x,
     }
 
     def run(self) -> list[nodes.Node]:
@@ -316,24 +337,55 @@ def setup(app: Any) -> dict[str, Any]:
 
         _base_roadmap = _rst_directives._directives.get("roadmap")
         if _base_roadmap is not None and "sheet" not in getattr(_base_roadmap, "option_spec", {}):
-            _fallback_exts = (".xlsx", ".xlsm", ".xls", ".ods", ".parquet", ".json", ".tsv")
+            _fallback_exts = (".xlsx", ".xlsm", ".xls", ".ods", ".fods", ".parquet", ".json", ".tsv")
 
             class _FallbackRoadmapDirective(_base_roadmap):  # type: ignore[misc,valid-type]
                 option_spec = {
                     **dict(getattr(_base_roadmap, "option_spec", {})),
+                    "url": lambda x: x,
+                    "format": lambda x: x,
                     "sheet": lambda x: x,
+                    "cell-range": lambda x: x,
+                    "evaluate-formulas": lambda x: x,
+                    "header-rows": lambda x: x,
+                    "header": lambda x: x,
+                    "delim": lambda x: x,
+                    "quote": lambda x: x,
+                    "escape": lambda x: x,
+                    "keepspace": lambda x: x,
+                    "encoding": lambda x: x,
                     "unmerge-fill": lambda x: x,
+                    "caption": lambda x: x,
+                    "align": lambda x: x,
+                    "name": lambda x: x,
                 }
 
                 def run(self) -> list[nodes.Node]:
                     file_opt = str(self.options.get("file", "") or "").strip().lower()
-                    if file_opt.endswith(_fallback_exts):
+                    fmt_opt = str(self.options.get("format", "") or "").strip().lower()
+                    if (
+                        file_opt.endswith(_fallback_exts)
+                        or fmt_opt in {"xlsx", "xlsm", "xls", "ods", "fods"}
+                        or any(
+                            k in self.options
+                            for k in ("delim", "quote", "escape", "header", "sheet", "cell-range", "url")
+                        )
+                    ):
                         title = str(self.options.get("title") or self.options.get("file") or "Roadmap")
                         note = nodes.note()
                         note += nodes.paragraph(
-                            text=f"[Preview placeholder: install doxtr-data-core to render '{title}' from {self.options.get('file')}.]"
+                            text=f"[Preview placeholder: install doxtr-data-core to render '{title}' from {self.options.get('file') or 'inline/remote data'}.]"
                         )
                         return [note]
+                    for _compat_key in (
+                        "format",
+                        "encoding",
+                        "header-rows",
+                        "keepspace",
+                        "evaluate-formulas",
+                        "unmerge-fill",
+                    ):
+                        self.options.pop(_compat_key, None)
                     return super().run()
 
             app.add_directive("roadmap", _FallbackRoadmapDirective, override=True)
