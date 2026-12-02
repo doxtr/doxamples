@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "tasks": {
+    "REL-099": {
+      "id": "REL-099",
+      "title": "Provision dual-region TLS termination",
+      "assignee": "alice",
+      "priority": "high",
+      "status": "done",
+      "archived": true,
+      "archived_at": "2026-11-15T10:00:00",
+      "tags": [
+        "infra",
+        "tls"
+      ]
+    },
+    "REL-100": {
+      "id": "REL-100",
+      "title": "Publish v0.9 API deprecation notice",
+      "assignee": "bob",
+      "priority": "medium",
+      "status": "done",
+      "archived": true,
+      "archived_at": "2026-11-22T14:30:00",
+      "tags": [
+        "api",
+        "release"
+      ]
+    }
+  }
+}

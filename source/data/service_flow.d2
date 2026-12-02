@@ -1,0 +1,16 @@
+direction: right
+edge: Edge Gateway {
+  style.fill: "#EFF6FF"
+  style.stroke: "#1D4ED8"
+}
+mesh: Policy Mesh {
+  style.fill: "#F5F3FF"
+  style.stroke: "#5B21B6"
+}
+store: Audit Store {
+  shape: cylinder
+  style.fill: "#FFF7ED"
+  style.stroke: "#C2410C"
+}
+edge -> mesh: gRPC mTLS
+mesh -> store: append event

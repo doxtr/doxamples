@@ -1,0 +1,5 @@
+section,name,start,end,completion,color
+Platform,Ingestion Pipeline,@now() - 8 weeks,@now() + 4 weeks,70,dd:primary
+Platform,Query Planner,@now() - 6 weeks,@now() + 6 weeks,50,dd:secondary
+Operations,Zero-Downtime Failover,@now() - 10 weeks,@now() + 2 weeks,85,dd:success
+Operations,Release Candidate,@now() + 3 weeks,@now() + 3 weeks,100,dd:warning

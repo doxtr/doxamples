@@ -1,0 +1,29 @@
+``doxtr-d2``
+============
+
+Easy
+----
+
+.. d2::
+
+   client -> gateway: HTTPS request
+   gateway -> worker: dispatch RPC
+   worker -> gateway: 200 OK
+
+Medium
+------
+
+.. d2:: ../data/mesh.d2
+   :layout: elk
+   :sketch: true
+   :width: 75%
+   :align: center
+   :caption: Cluster Zone Mesh (Sketch + ELK Layout)
+
+All Bells & Whistles
+--------------------
+
+.. d2:: ../data/service_flow.d2
+   :width: 90%
+   :align: center
+   :caption: Meridian Data Flow (Light & Dark Paired Diagram)

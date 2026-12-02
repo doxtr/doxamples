@@ -1,0 +1,6 @@
+meridian-gateway :: Meridian Edge Gateway :: https://example.com/meridian/gateway :: platform, api, rfc:1042
+meridian-mesh :: Service Mesh Topology :: https://example.com/meridian/mesh :: platform, ops
+meridian-openapi :: Meridian HTTP OpenAPI :: https://example.com/meridian/api :: api
+meridian-runbook :: Production SRE Runbook :: https://example.com/meridian/runbook :: ops, rfc:1088
+meridian-raft :: Consensus Protocol Notes :: https://example.com/meridian/raft :: bib:type:article, bib:author:Ongaro and Ousterhout, bib:year:2014, bib:journal:USENIX ATC
+meridian-d2-docs :: D2 Diagram Reference :: https://d2lang.com/ :: platform, bib:type:online, bib:author:Terrastruct, bib:year:2026

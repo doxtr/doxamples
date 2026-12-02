@@ -1,0 +1,6 @@
+Deliverable,Owner,Status,Hours,Rate,Start,End,Tags,Link
+Edge Gateway,alice,Done,32,120,2027-01-04,2027-02-05,platform core,meridian-gateway
+Schema Registry,bob,In Progress,24,135,2027-01-18,@start() + 28 days,platform api,meridian-openapi
+Telemetry Bus,carol,Blocked,40,125,2027-02-01,2027-03-10,ops core,meridian-runbook
+Audit Exporter,alice,Done,16,120,2027-02-15,2027-03-05,platform ops,meridian-mesh
+Legacy Bridge,dave,Open,20,100,2027-03-01,2027-03-20,deprecated,meridian-gateway

@@ -1,0 +1,341 @@
+"""Theme-pluggable Sphinx configuration for the Doxamples showcase project."""
+
+from __future__ import annotations
+
+import importlib.util
+import math
+import os
+from typing import Any
+
+from docutils import nodes
+from docutils.parsers.rst import Directive
+
+project = "Meridian Platform"
+copyright = "2026, Meridian Engineering"
+author = "Meridian Engineering"
+version = "1.0.0"
+release = "1.0.0"
+
+language = "en"
+numfig = True
+templates_path = ["_templates"]
+exclude_patterns: list[str] = ["_build", "build", "Thumbs.db", ".DS_Store"]
+
+# ---------------------------------------------------------------------------
+# Theme & Color Scheme Pluggability
+# ---------------------------------------------------------------------------
+_raw_theme_exts = os.environ.get("DOXAMPLES_THEME_EXT", "doxtr_theme_aubergine")
+_theme_extensions = [item.strip() for item in _raw_theme_exts.split(",") if item.strip()]
+
+_has_smart_table = (
+    importlib.util.find_spec("doxtr_smart_table") is not None
+    and importlib.util.find_spec("doxtr_data_core") is not None
+)
+_enable_rag = os.environ.get("DOXAMPLES_ENABLE_RAG", "").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+} and importlib.util.find_spec("doxtr_rag") is not None
+
+extensions: list[str] = [
+    *_theme_extensions,
+    "sphinx.ext.todo",
+    "sphinxcontrib.bibtex",
+    "sphinx_diagrams",
+    "sphinxcontrib.drawio",
+    "sphinxcontrib.plantuml",
+    "sphinxcontrib.httpdomain",
+    "sphinxcontrib.openapi",
+    "sphinxcontrib.icon",
+    "doxtr_xlink",
+    "sphinx_needs",
+    "doxtr_d2",
+]
+
+if _has_smart_table:
+    extensions.extend(["doxtr_data_core", "doxtr_smart_table"])
+
+extensions.extend(
+    [
+        "doxtr_roadmap",
+        "doxtr_doto",
+        "doxtr_hugo",
+        "doxtr_asciidoc",
+        "doxtr_music",
+    ]
+)
+
+if _enable_rag:
+    extensions.append("doxtr_rag")
+
+_html_theme_override = os.environ.get("DOXAMPLES_HTML_THEME", "").strip()
+if _html_theme_override:
+    html_theme = _html_theme_override
+html_static_path = ["_static"]
+
+_epub_theme_override = os.environ.get("DOXAMPLES_EPUB_THEME", "").strip()
+if _epub_theme_override:
+    epub_theme = _epub_theme_override
+epub_basename = "doxamples"
+epub_title = "Meridian Platform — Theme Showcase"
+epub_author = author
+
+_color_scheme_override = os.environ.get("DOXAMPLES_COLOR_SCHEME", "").strip().lower()
+if _color_scheme_override in {"light", "dark", "auto"}:
+    doxtr_color_scheme = _color_scheme_override
+
+# ---------------------------------------------------------------------------
+# Draft Margin Stamp (used for theme preview PDFs)
+# ---------------------------------------------------------------------------
+_draft_enabled = os.environ.get("DOXAMPLES_DRAFT_ENABLED", "").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
+if _draft_enabled:
+    _theme_label = os.environ.get("DOXAMPLES_THEME_NAME", "").strip() or (
+        _theme_extensions[0] if _theme_extensions else "doxtr-theme"
+    )
+    _theme_ver = os.environ.get("DOXAMPLES_THEME_VERSION", "").strip() or release
+    _has_text_muted = any(
+        ext in {"doxtr_theme_aubergine", "doxtr_pdf_theme_aubergine", "doxtr_theme_solarized"}
+        for ext in _theme_extensions
+    )
+    _draft_color = (
+        "dd:text_muted"
+        if _has_text_muted
+        else ("#94A3B8" if _color_scheme_override == "dark" else "#64748B")
+    )
+    doxtr_draft = {
+        "text": f"PREVIEW — {{date}} — {_theme_label} v{_theme_ver}",
+        "date_format": "%Y-%m-%d",
+        "timezone": "UTC",
+        "font_size": r"\large\bfseries\sffamily",
+        "color": _draft_color,
+    }
+
+# ---------------------------------------------------------------------------
+# LaTeX / PDF Output
+# ---------------------------------------------------------------------------
+latex_toplevel_sectioning = "part"
+latex_documents = [
+    ("index", "doxamples.tex", "Meridian Platform — Theme Showcase", author, "manual"),
+]
+
+# ---------------------------------------------------------------------------
+# Sphinx Ecosystem Extensions
+# ---------------------------------------------------------------------------
+todo_include_todos = True
+bibtex_bibfiles = ["references.bib"]
+
+# PlantUML
+if os.path.isfile("/usr/share/plantuml/plantuml.jar"):
+    plantuml = "java -Djava.awt.headless=true -jar /usr/share/plantuml/plantuml.jar"
+plantuml_output_format = "svg"
+plantuml_latex_output_format = "png"
+
+# Draw.io
+drawio_headless = True
+drawio_no_sandbox = True
+drawio_disable_gpu = True
+drawio_builder_export_format = {
+    "html": "svg",
+    "epub": "svg",
+    "latex": "pdf",
+    "latexpdf": "pdf",
+}
+drawio_default_export_scale = 100
+drawio_default_transparency = True
+
+# sphinx-needs
+needs_build_json = False
+needs_types = [
+    {
+        "directive": "req",
+        "title": "Requirement",
+        "prefix": "REQ-",
+        "color": "#BFD8D2",
+        "style": "node",
+    },
+    {
+        "directive": "spec",
+        "title": "Specification",
+        "prefix": "SPEC-",
+        "color": "#FEDCD2",
+        "style": "node",
+    },
+    {
+        "directive": "decision",
+        "title": "Decision",
+        "prefix": "DEC-",
+        "color": "#DF744A",
+        "style": "rectangle",
+    },
+    {
+        "directive": "risk",
+        "title": "Risk",
+        "prefix": "RISK-",
+        "color": "#DCB239",
+        "style": "node",
+    },
+]
+needs_id_regex = r"^[a-zA-Z0-9_-]+$"
+needs_fields = {
+    "xlink": {
+        "description": "External reference",
+        "schema": {"type": "string"},
+        "nullable": True,
+    }
+}
+
+# ---------------------------------------------------------------------------
+# Doxtr Extension Configurations
+# ---------------------------------------------------------------------------
+xlink_directory = "xlinks"
+xlink_generate_bib = "references.bib"
+xlink_allowed_tags = {
+    "platform": ("Platform", "Core Meridian services."),
+    "api": ("API Specs", "Service interface references."),
+    "ops": ("Operations", "Runbooks and observability."),
+}
+xlink_allowed_tag_patterns = {
+    r"rfc:\d{4}": ("RFC Standard", "Published engineering RFCs."),
+    r"bib:[a-z]+:.*": ("Bibliography", "Cited technical references."),
+}
+xlink_needs_string_link_options = ["xlink"]
+
+doxtr_period_calendars = {
+    "current-pi": {
+        "file": "data/platform_plan.xlsx",
+        "sheet": "PI Calendar",
+        "section": "PI",
+        "on_miss": "future",
+    },
+}
+doxtr_business_days = ["monday", "tuesday", "wednesday", "thursday", "friday"]
+doxtr_query_functions = {"ceil": math.ceil}
+
+doxtr_smart_table_interactive = True
+doxtr_smart_table_dynacsv_compat = True
+
+doxtr_roadmap_figure = True
+
+doto_auto_archive = False
+doto_sync_on_build = False
+doto_auto_create_json = False
+doto_json_file = ".doto/tasks.json"
+
+doxtr_music_typography = {
+    "chord": {"color": "dd:secondary:contrast:fg:page"},
+    "title": {"color": "dd:primary"},
+    "section-title": {"color": "dd:primary"},
+    "roman": {"color": "dd:secondary:contrast:fg:page"},
+}
+
+
+class _FallbackSmartTableDirective(Directive):
+    """Graceful fallback placeholder when doxtr_smart_table is absent in base CI."""
+
+    required_arguments = 0
+    optional_arguments = 1
+    final_argument_whitespace = True
+    has_content = True
+    option_spec = {
+        "file": lambda x: x,
+        "url": lambda x: x,
+        "format": lambda x: x,
+        "sheet": lambda x: x,
+        "cell-range": lambda x: x,
+        "evaluate-formulas": lambda x: x,
+        "unmerge-fill": lambda x: x,
+        "header-rows": lambda x: x,
+        "header": lambda x: x,
+        "delim": lambda x: x,
+        "quote": lambda x: x,
+        "escape": lambda x: x,
+        "encoding": lambda x: x,
+        "keepspace": lambda x: x,
+        "columns": lambda x: x,
+        "hide-columns": lambda x: x,
+        "sort": lambda x: x,
+        "filter": lambda x: x,
+        "tags": lambda x: x,
+        "tags-column": lambda x: x,
+        "query": lambda x: x,
+        "compute": lambda x: x,
+        "formulas": lambda x: x,
+        "total-columns": lambda x: x,
+        "total-label": lambda x: x,
+        "total-label-column": lambda x: x,
+        "summary-rows": lambda x: x,
+        "period": lambda x: x,
+        "period-match": lambda x: x,
+        "calendar-file": lambda x: x,
+        "start-column": lambda x: x,
+        "end-column": lambda x: x,
+        "date-column": lambda x: x,
+        "period-keep-undated": lambda x: x,
+        "resolve-period-cells": lambda x: x,
+        "xlink-columns": lambda x: x,
+        "row-tone": lambda x: x,
+        "cell-tone": lambda x: x,
+        "interactive": lambda x: x,
+        "export": lambda x: x,
+        "export-filename": lambda x: x,
+        "widths": lambda x: x,
+        "width": lambda x: x,
+        "align": lambda x: x,
+        "class": lambda x: x,
+    }
+
+    def run(self) -> list[nodes.Node]:
+        title = self.arguments[0] if self.arguments else "Smart Table"
+        note = nodes.note()
+        note += nodes.paragraph(
+            text=f"[Preview placeholder: install doxtr-smart-table to render '{title}' live.]"
+        )
+        return [note]
+
+
+def setup(app: Any) -> dict[str, Any]:
+    """Configure fallback directives when optional packages are not present."""
+    if _has_smart_table:
+        app.tags.add("has_smart_table")
+    else:
+        for name in (
+            "smart-table",
+            "smart-table-csv",
+            "smart-table-list",
+            "smart-table-sheet",
+            "csv-table-with-total",
+        ):
+            app.add_directive(name, _FallbackSmartTableDirective)
+
+    if importlib.util.find_spec("doxtr_data_core") is None:
+        from docutils.parsers.rst import directives as _rst_directives
+
+        _base_roadmap = _rst_directives._directives.get("roadmap")
+        if _base_roadmap is not None and "sheet" not in getattr(_base_roadmap, "option_spec", {}):
+            _fallback_exts = (".xlsx", ".xlsm", ".xls", ".ods", ".parquet", ".json", ".tsv")
+
+            class _FallbackRoadmapDirective(_base_roadmap):  # type: ignore[misc,valid-type]
+                option_spec = {
+                    **dict(getattr(_base_roadmap, "option_spec", {})),
+                    "sheet": lambda x: x,
+                    "unmerge-fill": lambda x: x,
+                }
+
+                def run(self) -> list[nodes.Node]:
+                    file_opt = str(self.options.get("file", "") or "").strip().lower()
+                    if file_opt.endswith(_fallback_exts):
+                        title = str(self.options.get("title") or self.options.get("file") or "Roadmap")
+                        note = nodes.note()
+                        note += nodes.paragraph(
+                            text=f"[Preview placeholder: install doxtr-data-core to render '{title}' from {self.options.get('file')}.]"
+                        )
+                        return [note]
+                    return super().run()
+
+            app.add_directive("roadmap", _FallbackRoadmapDirective, override=True)
+
+    return {"version": release, "parallel_read_safe": True, "parallel_write_safe": True}

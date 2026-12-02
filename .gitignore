@@ -1,0 +1,18 @@
+# Distribution / build artifacts
+build/
+_build/
+.doctrees/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.DS_Store
+.vscode/xlink-*.code-snippets
+
+# Release mirror (kept clean of agent metadata)
+master-repo/
+
+# Agent harness directories
+.pi/
+.agents/
+/.doto/

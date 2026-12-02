@@ -1,0 +1,9 @@
+@startuml
+actor Operator
+participant Gateway
+database Ledger
+Operator -> Gateway: POST /v1/tokens
+Gateway -> Ledger: write_audit()
+Ledger --> Gateway: commit_ok
+Gateway --> Operator: 201 Created
+@enduml

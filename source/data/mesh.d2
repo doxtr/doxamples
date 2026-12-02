@@ -1,0 +1,10 @@
+direction: down
+clients: Clients {shape: person}
+zone: Cluster Zone {
+  gw: Gateway
+  auth: Token Signer
+  api: Core API
+  gw -> auth: verify
+  gw -> api: route
+}
+clients -> zone.gw: HTTPS

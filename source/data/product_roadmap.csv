@@ -1,0 +1,7 @@
+section,name,start,end,row_group,link,tags
+Periods,Q1-2027,2027-01-01,2027-03-31,,,period
+Periods,Q2-2027,2027-04-01,2027-06-30,,,period
+Core Platform,Edge Gateway,2027-01-04,2027-02-26,,:xlink:`meridian-gateway`,platform core
+Core Platform,Schema Registry,2027-02-01,2027-04-15,,:xlink:`meridian-openapi`,platform api
+Operations,SLO Dashboards,2027-03-01,2027-05-15,,:xlink:`meridian-runbook`,ops
+Operations,GA Cutover,2027-05-15,2027-05-15,,,ops milestone

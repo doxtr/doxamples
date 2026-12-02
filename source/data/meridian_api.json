@@ -1,0 +1,56 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Meridian Gateway API",
+    "version": "1.0.0",
+    "description": "Edge token issuance and health check endpoints."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Readiness probe",
+        "tags": [
+          "Operations"
+        ],
+        "responses": {
+          "200": {
+            "description": "Service healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "uptime_s": {
+                      "type": "integer",
+                      "example": 86400
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tokens": {
+      "post": {
+        "summary": "Issue scoped service token",
+        "tags": [
+          "Security"
+        ],
+        "responses": {
+          "201": {
+            "description": "Token issued"
+          },
+          "401": {
+            "description": "Invalid credentials"
+          }
+        }
+      }
+    }
+  }
+}
