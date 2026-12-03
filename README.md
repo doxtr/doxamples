@@ -24,16 +24,20 @@
 make html
 make latexpdf
 make epub
+make preview
 ```
 
-Override the active theme via environment variables or use [`scripts/build_previews.py`](scripts/build_previews.py) to generate draft-stamped PDFs, EPUBs, and busy-page HTML/EPUB screenshots:
+Override the active theme via environment variables or use [`doxtr.toml`](doxtr.toml) with `doxtr preview` to generate draft-stamped PDFs, EPUBs, and busy-page HTML/EPUB screenshots (and `doxtr serve` to browse built documentation locally):
 
 ```bash
-python scripts/build_previews.py \
+doxtr preview \
+  --project-dir . \
   --theme-ext doxtr_theme_aubergine \
   --theme-name doxtr-theme-aubergine \
-  --theme-version 0.1.2 \
   --artifacts all \
+  --pdf-pngs \
   --out-dir ./build/previews \
   --prefix doxamples-aubergine
+
+doxtr serve --project-dir . --watch
 ```

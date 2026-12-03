@@ -29,9 +29,9 @@ jobs:
       - name: Pull container image
         run: docker pull doxtr/reactor:latest
 
-      - name: Build HTML, light/dark PDF, and EPUB inside doxtr/reactor:latest
+      - name: Build HTML, light/dark PDF, EPUB, and previews inside doxtr/reactor:latest
         run: |
-          docker run --rm \
+          docker run --rm --init --ipc=host \
             -e HOST_UID=$(id -u) \
             -e HOST_GID=$(id -g) \
             -v ${{ github.workspace }}:/workspaces/docs \
@@ -41,6 +41,7 @@ jobs:
               trap "chown -R \"${HOST_UID}:${HOST_GID}\" /workspaces/docs/build 2>/dev/null || true" EXIT
 
               pip install --upgrade \
+                "doxtr-cli>=0.2.0" \
                 "doxtr-theme-core>=0.5.0" \
                 "doxtr-theme-aubergine>=0.1.2" \
                 "doxtr-html-theme-core>=0.4.1" \
@@ -63,6 +64,28 @@ jobs:
               test -s build/latex/doxamples-dark.pdf
               test -s build/epub/doxamples.epub
               python -c "import sys, zipfile, xml.etree.ElementTree as ET; zf = zipfile.ZipFile(sys.argv[1]); names = zf.namelist(); [ET.fromstring(zf.read(n)) for n in names if n.endswith((\".xhtml\", \".svg\", \".opf\", \".xml\", \".ncx\"))]; print(\"Verified EPUB XML entries:\", len(names))" build/epub/doxamples.epub
+
+              doxtr preview \
+                --project-dir . \
+                --theme-name doxtr-theme-aubergine \
+                --artifacts all \
+                --pdf-pngs \
+                --out-dir build/previews \
+                --prefix doxamples-preview
+
+              for f in \
+                build/previews/doxamples-preview-light.pdf \
+                build/previews/doxamples-preview-dark.pdf \
+                build/previews/doxamples-preview-light.png \
+                build/previews/doxamples-preview-dark.png \
+                build/previews/doxamples-preview-html-light.png \
+                build/previews/doxamples-preview-html-dark.png \
+                build/previews/doxamples-preview.epub \
+                build/previews/doxamples-preview-epub-light.png \
+                build/previews/doxamples-preview-epub-dark.png
+              do
+                test -s "$f"
+              done
             '
 
       - name: Upload built showcase artifacts
@@ -74,3 +97,4 @@ jobs:
             build/html/
             build/latex/*.pdf
             build/epub/*.epub
+            build/previews/

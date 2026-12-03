@@ -1,5 +1,5 @@
 {
-    "name": "doxamples",
+    "name": "doxamples-dev",
     "image": "docker.io/doxtr/reactor:latest",
     "forwardPorts": [8000],
     "customizations": {

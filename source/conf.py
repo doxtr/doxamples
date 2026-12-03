@@ -24,7 +24,15 @@ exclude_patterns: list[str] = ["_build", "build", "Thumbs.db", ".DS_Store"]
 # ---------------------------------------------------------------------------
 # Theme & Color Scheme Pluggability
 # ---------------------------------------------------------------------------
-_raw_theme_exts = os.environ.get("DOXAMPLES_THEME_EXT", "doxtr_theme_aubergine")
+def _env_first(*names: str, default: str = "") -> str:
+    for name in names:
+        val = os.environ.get(name, "").strip()
+        if val:
+            return val
+    return default
+
+
+_raw_theme_exts = _env_first("DOXTR_THEME_EXT", "DOXAMPLES_THEME_EXT", default="doxtr_theme_aubergine")
 _theme_extensions = [item.strip() for item in _raw_theme_exts.split(",") if item.strip()]
 
 _has_smart_table = (
@@ -68,19 +76,19 @@ extensions.extend(
 if _enable_rag:
     extensions.append("doxtr_rag")
 
-_html_theme_override = os.environ.get("DOXAMPLES_HTML_THEME", "").strip()
+_html_theme_override = _env_first("DOXTR_HTML_THEME", "DOXAMPLES_HTML_THEME")
 if _html_theme_override:
     html_theme = _html_theme_override
 html_static_path = ["_static"]
 
-_epub_theme_override = os.environ.get("DOXAMPLES_EPUB_THEME", "").strip()
+_epub_theme_override = _env_first("DOXTR_EPUB_THEME", "DOXAMPLES_EPUB_THEME")
 if _epub_theme_override:
     epub_theme = _epub_theme_override
 epub_basename = "doxamples"
 epub_title = "Meridian Platform — Theme Showcase"
 epub_author = author
 
-_color_scheme_override = os.environ.get("DOXAMPLES_COLOR_SCHEME", "").strip().lower()
+_color_scheme_override = _env_first("DOXTR_COLOR_SCHEME", "DOXAMPLES_COLOR_SCHEME").lower()
 if _color_scheme_override in {"light", "dark", "auto"}:
     doxtr_color_scheme = _color_scheme_override
 

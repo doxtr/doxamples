@@ -1,0 +1,42 @@
+[project]
+name = "doxamples"
+version = "1.1.0"
+source_dir = "source"
+build_dir = "build"
+latex_name = "doxamples"
+
+[html]
+theme = ""
+downloads_subdir = "_static/downloads"
+
+[pdf]
+light = true
+dark = true
+light_filename = "doxamples-light.pdf"
+dark_filename = "doxamples-dark.pdf"
+copy_to_html_downloads = false
+
+[epub]
+enabled = true
+theme = ""
+filename = "doxamples.epub"
+validate_xml = true
+
+[preview]
+page = "showcase"
+pdf_markers = [
+  "Harden Edge Token Rotation",
+  "Release Freeze Window",
+  "Meridian Architecture Highlights",
+]
+html_viewport_width = 1440
+html_viewport_height = 1800
+epub_viewport_width = 820
+epub_viewport_height = 1180
+device_scale_factor = 2.0
+
+[serve]
+default_backend = "auto"
+port = 8008
+host = "0.0.0.0"
+versions_dir = "build/versions"

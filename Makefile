@@ -1,13 +1,14 @@
 SPHINXBUILD   ?= sphinx-build
+DOXTR         ?= doxtr
 PYTHON        ?= /opt/venv/bin/python
 SOURCEDIR      = source
 BUILDDIR       = build
 SPHINXOPTS    ?=
 
-.PHONY: help clean html latexpdf latexpdf-light latexpdf-dark epub hugo asciidoc
+.PHONY: help clean html latexpdf latexpdf-light latexpdf-dark epub preview hugo asciidoc
 
 help:
-	@echo "Targets: html, latexpdf, latexpdf-light, latexpdf-dark, epub, hugo, asciidoc, clean"
+	@echo "Targets: html, latexpdf, latexpdf-light, latexpdf-dark, epub, preview, hugo, asciidoc, clean"
 
 clean:
 	rm -rf "$(BUILDDIR)"
@@ -35,6 +36,9 @@ latexpdf: latexpdf-light latexpdf-dark
 epub:
 	DOXAMPLES_COLOR_SCHEME=$${DOXAMPLES_COLOR_SCHEME:-auto} \
 		$(SPHINXBUILD) -b epub -d "$(BUILDDIR)/doctrees-epub" -D doxtr_color_scheme=auto -D doxtr_dark_mode=0 "$(SOURCEDIR)" "$(BUILDDIR)/epub" $(SPHINXOPTS)
+
+preview:
+	$(DOXTR) preview --project-dir . --artifacts all --pdf-pngs --out-dir "$(BUILDDIR)/previews"
 
 hugo:
 	$(SPHINXBUILD) -b hugo -d "$(BUILDDIR)/doctrees-hugo" "$(SOURCEDIR)" "$(BUILDDIR)/hugo" $(SPHINXOPTS)
