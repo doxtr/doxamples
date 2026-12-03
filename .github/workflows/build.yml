@@ -50,7 +50,7 @@ jobs:
                 "doxtr-pdf-theme-aubergine>=0.3.1" \
                 "doxtr-epub-theme-core>=0.4.0" \
                 "doxtr-epub-theme-aubergine>=0.3.1" \
-                "doxtr-d2>=0.4.1" \
+                "doxtr-d2>=0.5.0" \
                 "doxtr-doto>=0.5.1" \
                 "doxtr-music>=0.2.1"
 

@@ -13,8 +13,8 @@ from docutils.parsers.rst import Directive
 project = "Meridian Platform"
 copyright = "2026, Meridian Engineering"
 author = "Meridian Engineering"
-version = "1.1.0"
-release = "1.1.0"
+version = "1.2.0"
+release = "1.2.0"
 
 language = "en"
 numfig = True

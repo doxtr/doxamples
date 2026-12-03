@@ -55,14 +55,30 @@ anchors so diagrams remain visually uniform across PDF, EPUB, and HTML builds.
    :name: d2-service-flow-full
    :caption: Meridian Data Flow (Explicit Theme Pairing & Scaling)
 
-Multi-Board Selection and Animated Sequences
---------------------------------------------
+Interactive Drill-Down Architecture (Layers, Scenarios & Steps)
+---------------------------------------------------------------
 
-Multi-board D2 files group staged rollout views in a single source document.
+Multi-board D2 files group overview topologies with nested drill-down layers,
+alternative scenarios, and sequential interaction steps. By default in HTML,
+``doxtr-d2`` embeds an interactive viewer: click any linked container such as
+**doxtr shop** or **login** (or use the toolbar pills, breadcrumbs, and step
+controls) to inspect its internals without leaving the page. In static builders
+(PDF, EPUB, Confluence), every board expands automatically level-by-level
+after the overview so no architectural detail is lost.
+
+.. d2:: ../data/platform_architecture.d2
+   :width: 95%
+   :align: center
+   :alt: Interactive multi-board doxtr shop and login architecture
+   :caption: Interactive Multi-Board Architecture (HTML Drill-Down; Level-by-Level Expansion in PDF & EPUB)
+
+Explicit Board Selection and Animated Sequences
+-----------------------------------------------
+
 Selecting a specific board with ``:target:`` and forcing a static format
 extracts an individual stage for print or reference cards, while targeting every
 board with ``:animate_interval:`` emits an animated cycle on SVG-capable
-builders and degrades gracefully to a static frame in LaTeX PDF.
+builders and expands cleanly in LaTeX PDF.
 
 .. d2:: ../data/rollout_stages.d2
    :target: layers.canary
