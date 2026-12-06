@@ -8,6 +8,7 @@ Doxtr Extensions
    xlink
    smart-table
    roadmap
+   secops
    d2
    drawio
    doto

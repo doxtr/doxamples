@@ -11,6 +11,7 @@
   - `doxtr-xlink` — Inline `:xlink:` roles, tag-filtered `.. xlink-list::`, regex tag patterns, BibTeX generation + citations, `.. xlink-search::`
   - `doxtr-smart-table` + `doxtr-data-core` (`doxtr-dynacsv` compat) — Inline tables, `.xlsx`/`.ods`/`.csv` multi-sheet workbooks, filters/sorting/queries, period calendars, computed formulas, multi-row summaries, conditional light/dark tones, exports, `.. csv-table-with-total::`
   - `doxtr-roadmap` — Inline CSV, `.xlsx`/`.ods` multi-sheet & merged-cell Gantt charts, color/progress themes, periods, collision detection, legends, xlink-linked bars & link appendices
+  - `doxtr-secops` — Inline `:secops:` posture telemetry, `.. secops-summary::` KPI & SVG scorecards, `.. secops-view::` triage tables, `.. secops-matrix::` Excel exposure grids, and `.. secops-timeline::` PlantUML/SVG PI/sprint roadmaps
   - `doxtr-d2` — Inline & file `.d2` diagrams, interactive HTML multi-board drill-down (`layers`/`scenarios`/`steps`), level-by-level static expansion (PDF/EPUB), container graphs, sketch/elk layouts, paired `_dark.d2` & native theme adaptation
   - `doxtr-drawio` — Embedded `.drawio` images, captioned figures, multi-page tabs
   - `doxtr-doto` — Inline `:doto:`, task cards, RACI/dependencies/progress/compact PDF layout, table/card/email `.. doto-list::`, chart `.. doto-summary::`, archive

@@ -1,0 +1,8 @@
+item_id,target_id,component,status,current_version,remediation_type,reported_by,started_at,resolved_at,planned_pi,planned_sprint,planned_date,ticket,notes
+CVE-2027-0412,meridian-gateway,envoy,upgraded,1.30.2,version_upgrade,Platform,2027-01-14,2027-01-21,,,,PLAT-210,Canary verified and deployed globally
+IAM-SA-2027-008,meridian-idp,keycloak,in_progress,24.0.2,version_upgrade,Security,2027-01-29,,PI-2027-Q1,S27-4,,IAM-118,Rollout queued for Sprint S27-4
+BB-204,meridian-broker,kafka,mitigated,3.7.0,config_mitigation,Messaging,2027-01-22,2027-01-30,,,,MSG-402,Strict Origin allowlist enforced at ingress
+RISK-042,meridian-gateway,openssl,accepted,3.2.1,risk_acceptance,Platform,,2027-01-19,,,,PLAT-199,Compensating 2h ticket key rotation active
+RISK-042,meridian-broker,openssl,in_progress,3.2.1,config_mitigation,Messaging,2027-02-01,,PI-2027-Q1,S27-5,,MSG-415,Aligning broker TLS profile with gateway
+RISK-042,meridian-lab,openssl,not_applicable,3.1.4,config_mitigation,Edge Lab,,2027-01-18,,,,LAB-12,TLS terminated on mock proxy only
+INC-019,meridian-lab,,in_progress,,workaround,Platform,2027-02-06,,PI-2027-Q1,S27-4,,PLAT-244,Network policy locked down pending ingress patch

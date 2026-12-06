@@ -13,8 +13,8 @@ from docutils.parsers.rst import Directive
 project = "Meridian Platform"
 copyright = "2026, Meridian Engineering"
 author = "Meridian Engineering"
-version = "1.2.0"
-release = "1.2.0"
+version = "1.3.0"
+release = "1.3.0"
 
 language = "en"
 numfig = True
@@ -37,6 +37,10 @@ _theme_extensions = [item.strip() for item in _raw_theme_exts.split(",") if item
 
 _has_smart_table = (
     importlib.util.find_spec("doxtr_smart_table") is not None
+    and importlib.util.find_spec("doxtr_data_core") is not None
+)
+_has_secops = (
+    importlib.util.find_spec("doxtr_secops") is not None
     and importlib.util.find_spec("doxtr_data_core") is not None
 )
 _enable_rag = os.environ.get("DOXAMPLES_ENABLE_RAG", "").strip().lower() in {
@@ -62,6 +66,8 @@ extensions: list[str] = [
 
 if _has_smart_table:
     extensions.extend(["doxtr_data_core", "doxtr_smart_table"])
+if _has_secops:
+    extensions.append("doxtr_secops")
 
 extensions.extend(
     [
@@ -244,6 +250,13 @@ doxtr_smart_table_dynacsv_compat = True
 
 doxtr_roadmap_figure = True
 
+doxtr_secops_source = "data/secops"
+doxtr_secops_today = "2027-02-15"
+doxtr_secops_period_calendars = {
+    "secops-pi": {"file": "data/secops/pi_sprints.csv", "section": "PI"},
+    "secops-sprint": {"file": "data/secops/pi_sprints.csv", "section": "Sprint"},
+}
+
 doto_auto_archive = False
 doto_sync_on_build = False
 doto_auto_create_json = False
@@ -326,6 +339,38 @@ class _FallbackSmartTableDirective(Directive):
         return [note]
 
 
+class _FallbackSecopsDirective(Directive):
+    """Graceful fallback placeholder when doxtr_secops is absent in base CI."""
+
+    required_arguments = 0
+    optional_arguments = 1
+    final_argument_whitespace = True
+    has_content = False
+    option_spec = {
+        k: (lambda x: x)
+        for k in (
+            "source", "targets", "items", "remediations", "view", "renderer",
+            "scale", "show-calendar-bands", "type", "state", "team",
+            "department", "env", "component", "target", "severity", "pi",
+            "sprint", "cve", "kev", "overdue", "implied", "query", "group-by",
+            "sort", "columns", "caption", "class", "interactive", "today",
+            "grace-days", "strict",
+        )
+    }
+
+    def run(self) -> list[nodes.Node]:
+        title = self.arguments[0] if self.arguments else "SecOps View"
+        note = nodes.note()
+        note += nodes.paragraph(
+            text=f"[Preview placeholder: install doxtr-secops to render '{title}' live.]"
+        )
+        return [note]
+
+
+def _fallback_secops_role(name, rawtext, text, lineno, inliner, options=None, content=None):
+    return [nodes.literal("", text)], []
+
+
 def setup(app: Any) -> dict[str, Any]:
     """Configure fallback directives when optional packages are not present."""
     if _has_smart_table:
@@ -339,6 +384,11 @@ def setup(app: Any) -> dict[str, Any]:
             "csv-table-with-total",
         ):
             app.add_directive(name, _FallbackSmartTableDirective)
+
+    if not _has_secops:
+        for name in ("secops-view", "secops-table", "secops-matrix", "secops-summary", "secops-timeline"):
+            app.add_directive(name, _FallbackSecopsDirective)
+        app.add_role("secops", _fallback_secops_role)
 
     if importlib.util.find_spec("doxtr_data_core") is None:
         from docutils.parsers.rst import directives as _rst_directives

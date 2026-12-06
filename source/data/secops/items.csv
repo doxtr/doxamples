@@ -1,0 +1,6 @@
+item_id,item_type,title,severity,affected_components,affected_versions,fixed_version,raised_at,due_date,owner_team,cve_ids,cvss_score,kev,epss
+CVE-2027-0412,cve,Envoy HTTP/2 header frame flood,critical,envoy,<1.30.2,1.30.2,2027-01-12,2027-01-31,Platform,CVE-2027-0412,9.1,true,0.88
+IAM-SA-2027-008,advisory,Keycloak SAML assertion replay,high,keycloak,<24.0.4,24.0.4,2027-01-25,2027-02-28,Security,CVE-2027-1180,8.2,false,0.41
+BB-204,bug_bounty,Broker WebSocket origin bypass,medium,kafka,<3.8.0,,2027-01-20,2027-02-10,Messaging,,6.5,false,
+RISK-042,risk,Extended TLS session ticket lifetime,low,openssl,<3.2.2,,2027-01-05,2027-03-31,Security,,3.8,false,
+INC-019,incident,Debug metrics exposed on staging ingress,high,,,,2027-02-05,2027-02-20,Platform,,7.4,false,

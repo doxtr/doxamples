@@ -107,6 +107,21 @@ Q1–Q2 Delivery Roadmap
    :title: Meridian Release Track
    :start: now() - 10 weeks
 
+Security & Remediation Posture
+------------------------------
+
+Tracking :secops:`metric:total` exposures (:secops:`metric:open_count` open,
+:secops:`metric:closed_count` closed, mean TTF :secops:`metric:ttf_avg_days`d)
+with :secops:`CVE-2027-0412`.
+
+.. secops-summary:: Meridian Security Posture
+   :group-by: team
+
+.. secops-timeline:: Remediation Schedule (Inline SVG)
+   :renderer: svg
+   :group-by: pi
+   :show-calendar-bands: true
+
 Engineering Anthem
 ------------------
 

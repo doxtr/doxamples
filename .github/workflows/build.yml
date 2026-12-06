@@ -22,7 +22,7 @@ jobs:
           docker-images: false
           swap-storage: true
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           lfs: true
 
@@ -30,29 +30,68 @@ jobs:
         run: docker pull doxtr/reactor:latest
 
       - name: Build HTML, light/dark PDF, EPUB, and previews inside doxtr/reactor:latest
+        env:
+          DOXTR_DEV_REPO_TOKEN: ${{ secrets.DOXTR_DEV_REPO_TOKEN }}
         run: |
           docker run --rm --init --ipc=host \
             -e HOST_UID=$(id -u) \
             -e HOST_GID=$(id -g) \
+            -e DOXTR_DEV_REPO_TOKEN \
             -v ${{ github.workspace }}:/workspaces/docs \
             -w /workspaces/docs \
             doxtr/reactor:latest \
             bash -euo pipefail -c '
               trap "chown -R \"${HOST_UID}:${HOST_GID}\" /workspaces/docs/build 2>/dev/null || true" EXIT
 
-              pip install --upgrade \
-                "doxtr-cli>=0.2.0" \
-                "doxtr-theme-core>=0.5.0" \
-                "doxtr-theme-aubergine>=0.1.2" \
-                "doxtr-html-theme-core>=0.4.1" \
-                "doxtr-html-theme-aubergine>=0.4.1" \
-                "doxtr-pdf-theme-core>=2.2.0" \
-                "doxtr-pdf-theme-aubergine>=0.3.1" \
-                "doxtr-epub-theme-core>=0.4.0" \
-                "doxtr-epub-theme-aubergine>=0.3.1" \
-                "doxtr-d2>=0.5.0" \
-                "doxtr-doto>=0.5.1" \
-                "doxtr-music>=0.2.1"
+              if [ -n "${DOXTR_DEV_REPO_TOKEN:-}" ]; then
+                git config --global "url.https://x-access-token:${DOXTR_DEV_REPO_TOKEN}@github.com/doxtr/.insteadOf" "https://github.com/doxtr/"
+                pip install --no-deps --force-reinstall \
+                  "git+https://github.com/doxtr/doxtr-cli-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-theme-core-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-theme-aubergine-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-html-theme-core-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-html-theme-aubergine-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-pdf-theme-core-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-pdf-theme-aubergine-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-epub-theme-core-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-epub-theme-aubergine-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-d2-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-doto-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-music-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-secops-dev.git@main"
+              else
+                pip install --upgrade \
+                  "doxtr-cli>=0.2.0" \
+                  "doxtr-theme-core>=0.5.0" \
+                  "doxtr-theme-aubergine>=0.1.2" \
+                  "doxtr-html-theme-core>=0.4.1" \
+                  "doxtr-html-theme-aubergine>=0.4.1" \
+                  "doxtr-pdf-theme-core>=2.2.0" \
+                  "doxtr-pdf-theme-aubergine>=0.3.1" \
+                  "doxtr-epub-theme-core>=0.4.0" \
+                  "doxtr-epub-theme-aubergine>=0.3.1" \
+                  "doxtr-d2>=0.5.0" \
+                  "doxtr-doto>=0.5.1" \
+                  "doxtr-music>=0.2.1" \
+                  "doxtr-secops>=0.1.2"
+              fi
+
+              PREVIEW_THEME_ARGS=(--theme-name doxtr-theme-aubergine)
+              if ! python -c "from importlib.metadata import version; from packaging.version import Version; assert Version(version(\"doxtr-pdf-theme-aubergine\")) >= Version(\"0.3.1\")" 2>/dev/null; then
+                echo "Notice: installed doxtr-pdf-theme-aubergine < 0.3.1 without DOXTR_DEV_REPO_TOKEN; falling back to doxtr-theme-core until 0.3.1 lands in doxtr/reactor:latest."
+                export DOXTR_THEME_EXT="doxtr_theme_core,doxtr_html_theme_core,doxtr_pdf_theme_core,doxtr_epub_theme_core"
+                export DOXTR_HTML_THEME="doxtr_core"
+                export DOXTR_EPUB_THEME="doxtr_epub_core"
+                export DOXAMPLES_THEME_EXT="${DOXTR_THEME_EXT}"
+                export DOXAMPLES_HTML_THEME="${DOXTR_HTML_THEME}"
+                export DOXAMPLES_EPUB_THEME="${DOXTR_EPUB_THEME}"
+                PREVIEW_THEME_ARGS=(
+                  --theme-ext "${DOXTR_THEME_EXT}"
+                  --html-theme "${DOXTR_HTML_THEME}"
+                  --epub-theme "${DOXTR_EPUB_THEME}"
+                  --theme-name doxtr-theme-core
+                )
+              fi
 
               make clean
               make html
@@ -67,7 +106,7 @@ jobs:
 
               doxtr preview \
                 --project-dir . \
-                --theme-name doxtr-theme-aubergine \
+                "${PREVIEW_THEME_ARGS[@]}" \
                 --artifacts all \
                 --pdf-pngs \
                 --out-dir build/previews \

@@ -1,0 +1,5 @@
+target_id,target_name,team,department,environment,components,criticality
+meridian-gateway,Meridian Edge Gateway,Platform,Core Infrastructure,prod,envoy:1.30.1;openssl:3.2.1,critical
+meridian-broker,Meridian Event Broker,Messaging,Core Infrastructure,prod,kafka:3.7.0;openssl:3.2.1,high
+meridian-idp,Meridian Identity Core,Security,Trust & IAM,prod,keycloak:24.0.2,critical
+meridian-lab,Meridian Staging Lab,Edge Lab,R&D,staging,envoy:1.29.4;openssl:3.1.4,medium
