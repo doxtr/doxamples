@@ -21,8 +21,7 @@ Findings Triage Table (CSV Directory)
 
 .. secops-view:: Active Findings & Remediations
    :view: table
-   :sort: -severity,item_id
-   :columns: Item,Type,Severity,Target,Team,Component,State,Status,TTF (d),Planned / Due
+   :columns: Item,Priority,Type,Severity,Target,Exposure,Criticality,Team,Component,State,Status,TTF (d),Planned / Due
 
 Items × Targets Coverage Matrix (Excel Workbook)
 ------------------------------------------------
