@@ -87,6 +87,28 @@ if _html_theme_override:
     html_theme = _html_theme_override
 html_static_path = ["_static"]
 
+_downloads_enabled = os.environ.get("DOXAMPLES_DOWNLOADS_ENABLED", "").strip().lower() in {
+    "1",
+    "true",
+    "yes",
+}
+_showcase_repo_url = _env_first("DOXAMPLES_REPO_URL")
+_showcase_theme_label = _env_first("DOXAMPLES_THEME_LABEL", "DOXAMPLES_THEME_NAME")
+if _downloads_enabled:
+    html_css_files = ["doxamples-downloads.css"]
+    html_context = {
+        "doxamples_downloads_enabled": True,
+        "doxamples_theme_label": _showcase_theme_label,
+        "doxamples_repo_url": _showcase_repo_url,
+    }
+if _showcase_repo_url:
+    html_theme_options = {
+        "repo_url": _showcase_repo_url,
+        "social_links": [
+            {"name": "GitHub", "url": _showcase_repo_url, "icon": "github"},
+        ],
+    }
+
 _epub_theme_override = _env_first("DOXTR_EPUB_THEME", "DOXAMPLES_EPUB_THEME")
 if _epub_theme_override:
     epub_theme = _epub_theme_override
@@ -112,7 +134,8 @@ if _draft_enabled:
     )
     _theme_ver = os.environ.get("DOXAMPLES_THEME_VERSION", "").strip() or release
     _has_text_muted = any(
-        ext in {"doxtr_theme_aubergine", "doxtr_pdf_theme_aubergine", "doxtr_theme_solarized"}
+        ext.startswith("doxtr_theme_")
+        or (ext.startswith("doxtr_pdf_layout_") and ext != "doxtr_pdf_layout_core")
         for ext in _theme_extensions
     )
     _draft_color = (
@@ -447,5 +470,20 @@ def setup(app: Any) -> dict[str, Any]:
                     return super().run()
 
             app.add_directive("roadmap", _FallbackRoadmapDirective, override=True)
+
+    if _downloads_enabled:
+        app.tags.add("doxamples_downloads")
+
+    def _inject_doxamples_page_context(
+        app_obj: Any,
+        pagename: str,
+        templatename: str,
+        context: dict[str, Any],
+        doctree: Any,
+    ) -> None:
+        context["doxamples_active_html_theme"] = getattr(app_obj.config, "html_theme", "")
+        context.setdefault("doxamples_downloads_enabled", _downloads_enabled)
+
+    app.connect("html-page-context", _inject_doxamples_page_context)
 
     return {"version": release, "parallel_read_safe": True, "parallel_write_safe": True}

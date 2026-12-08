@@ -219,7 +219,7 @@ alternating themes and color schemes locally, and enable live rebuild watching.
 
    doxtr info --project-dir . --config doxtr.toml --json
    doxtr test --dry-run --skip-confluence --watermark-text "RC-REVIEW"
-   doxtr serve --theme aubergine --scheme dark --watch --port 8080
+   doxtr serve --theme atlas --scheme dark --watch --port 8080
 
 Complete Command and Option Matrix
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
