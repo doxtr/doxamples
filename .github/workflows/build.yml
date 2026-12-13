@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+    inputs:
+      reactor_tag:
+        description: 'Optional doxtr/reactor tag override (defaults to latest released tag)'
+        required: false
+        default: ''
 
 jobs:
   build:
@@ -26,10 +31,27 @@ jobs:
         with:
           lfs: true
 
-      - name: Pull container image
-        run: docker pull doxtr/reactor:latest
+      - name: Resolve latest released doxtr/reactor image tag
+        id: reactor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.reactor_tag }}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh api repos/doxtr/reactor/releases/latest --jq '.tag_name' | sed 's/^v//')
+          fi
+          if [ -z "$TAG" ]; then
+            echo "ERROR: Unable to resolve latest doxtr/reactor release tag" >&2
+            exit 1
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "image=doxtr/reactor:${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Using Reactor image: doxtr/reactor:${TAG}"
 
-      - name: Build HTML, light/dark PDF, EPUB, and previews inside doxtr/reactor:latest
+      - name: Pull container image
+        run: docker pull "${{ steps.reactor.outputs.image }}"
+
+      - name: Build HTML, light/dark PDF, EPUB, and previews inside latest doxtr/reactor
         env:
           DOXTR_DEV_REPO_TOKEN: ${{ secrets.DOXTR_DEV_REPO_TOKEN }}
         run: |
@@ -39,7 +61,7 @@ jobs:
             -e DOXTR_DEV_REPO_TOKEN \
             -v ${{ github.workspace }}:/workspaces/docs \
             -w /workspaces/docs \
-            doxtr/reactor:latest \
+            "${{ steps.reactor.outputs.image }}" \
             bash -euo pipefail -c '
               trap "chown -R \"${HOST_UID}:${HOST_GID}\" /workspaces/docs/build 2>/dev/null || true" EXIT
 
