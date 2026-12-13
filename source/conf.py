@@ -13,8 +13,8 @@ from docutils.parsers.rst import Directive
 project = "Meridian Platform"
 copyright = "2026, Meridian Engineering"
 author = "Meridian Engineering"
-version = "1.3.0"
-release = "1.3.0"
+version = "1.4.0"
+release = "1.4.0"
 
 language = "en"
 numfig = True
@@ -374,10 +374,10 @@ class _FallbackSecopsDirective(Directive):
         for k in (
             "source", "targets", "items", "remediations", "view", "renderer",
             "scale", "show-calendar-bands", "type", "state", "team",
-            "department", "env", "component", "target", "severity", "pi",
+            "value-stream", "vs", "art", "env", "component", "target", "severity", "pi",
             "sprint", "cve", "kev", "overdue", "implied", "query", "group-by",
-            "sort", "columns", "caption", "class", "interactive", "today",
-            "grace-days", "strict",
+            "sort", "columns", "caption", "class", "interactive", "top-n",
+            "facets", "scope", "today", "grace-days", "strict",
         )
     }
 
@@ -409,7 +409,16 @@ def setup(app: Any) -> dict[str, Any]:
             app.add_directive(name, _FallbackSmartTableDirective)
 
     if not _has_secops:
-        for name in ("secops-view", "secops-table", "secops-matrix", "secops-summary", "secops-timeline"):
+        for name in (
+            "secops-view",
+            "secops-table",
+            "secops-matrix",
+            "secops-summary",
+            "secops-timeline",
+            "secops-top-actions",
+            "secops-app-health",
+            "secops-filter-bar",
+        ):
             app.add_directive(name, _FallbackSecopsDirective)
         app.add_role("secops", _fallback_secops_role)
 

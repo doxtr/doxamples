@@ -2,8 +2,9 @@
 ================
 
 Security posture, CVE tracking, and multi-team remediation directives combine
-CSV directories, Excel workbooks, ``doxtr-roadmap`` PI/sprint calendars, and
-theme-core light/dark palettes across HTML, EPUB3, and LaTeX PDF.
+CSV/YAML catalogs, sharded team files, scoped Excel workbooks,
+``doxtr-roadmap`` PI/sprint calendars, and theme-core light/dark palettes
+across HTML, EPUB3, and LaTeX PDF.
 
 Inline Posture & Scorecard
 --------------------------
@@ -13,6 +14,19 @@ Live prose telemetry resolves directly against the security ledger via
 (:secops:`metric:open_count` open, :secops:`metric:closed_count` closed,
 mean TTF :secops:`metric:ttf_avg_days` days), including :secops:`CVE-2027-0412`.
 
+.. secops-filter-bar:: Interactive SAFe Scope Filters
+   :facets: vs,art,team,target,priority,state,pi
+   :scope: meridian
+
+.. secops-app-health:: Meridian Application Health
+   :scope: meridian
+   :today: 2027-02-15
+
+.. secops-top-actions:: What Each Team Must Do First
+   :top-n: 2
+   :scope: meridian
+   :today: 2027-02-15
+
 .. secops-summary:: Meridian Security & Remediation Scorecard
    :group-by: team
 
@@ -21,7 +35,8 @@ Findings Triage Table (CSV Directory)
 
 .. secops-view:: Active Findings & Remediations
    :view: table
-   :columns: Item,Priority,Type,Severity,Target,Exposure,Criticality,Team,Component,State,Status,TTF (d),Planned / Due
+   :scope: meridian
+   :columns: Value Stream,ART,Team,Item,Priority,Score,Signals,Severity,Target,Exposure,Criticality,Component,State,Status,TTF (d),Planned / Due
 
 Items × Targets Coverage Matrix (Excel Workbook)
 ------------------------------------------------

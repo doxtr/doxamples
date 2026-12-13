@@ -1,6 +1,6 @@
 [project]
 name = "doxamples"
-version = "1.3.0"
+version = "1.4.0"
 source_dir = "source"
 build_dir = "build"
 latex_name = "doxamples"
@@ -40,3 +40,7 @@ default_backend = "auto"
 port = 8008
 host = "0.0.0.0"
 versions_dir = "build/versions"
+
+[slices]
+directory = "slices"
+build_subdir = "slices"

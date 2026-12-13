@@ -1,0 +1,59 @@
+schema_version = 1
+
+[slice]
+name = "meridian-architecture-brief"
+title = "Meridian Platform — Architecture & Diagrams Brief"
+subtitle = "Curated Diagrams, Light/Dark Media & API Excerpt"
+author = "Meridian Engineering"
+version = "1.4.0"
+structure = "custom"
+include_intro = true
+preserve_section_nesting = true
+replace_root_body = true
+copy_source = false
+preface = "A curated technical briefing extracted from the **Meridian Platform Showcase**, focusing on architecture diagrams, light/dark media swaps, and service APIs."
+
+[links]
+unresolved = "plain"
+plain_suffix = " (Meridian full guide)"
+report = true
+
+[output]
+latex_toplevel_sectioning = "auto"
+
+[[group]]
+id = "visuals"
+title = "Diagrams & Visuals"
+preface = "Themed D2, Draw.io, and dual light/dark graphic pipelines."
+
+  [[group.include]]
+  target = "extensions/d2"
+  sections = [
+    "minimal-inline-sequence",
+    "sketched-cluster-layout",
+    "interactive-drill-down-architecture-layers-scenarios-steps",
+  ]
+
+  [[group.include]]
+  target = "extensions/drawio"
+  sections = [
+    "direct-diagram-embedding",
+    "scaled-figures-for-named-pages",
+  ]
+
+  [[group.include]]
+  target = "core/tables-lists-code"
+  sections = ["figures-light-dark-image-swap"]
+  include_intro = false
+
+[[group]]
+id = "apis"
+title = "APIs & Specifications"
+
+  [[group.include]]
+  target = "ecosystem/diagrams-and-apis"
+  sections = [
+    "plantuml-sequence-diagrams-sphinxcontrib-plantuml",
+    "http-openapi-sphinxcontrib-httpdomain-sphinxcontrib-openapi",
+  ]
+  include_intro = false

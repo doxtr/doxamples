@@ -16,6 +16,7 @@
   - `doxtr-drawio` — Embedded `.drawio` images, captioned figures, multi-page tabs
   - `doxtr-doto` — Inline `:doto:`, task cards, RACI/dependencies/progress/compact PDF layout, table/card/email `.. doto-list::`, chart `.. doto-summary::`, archive
   - `doxtr-music` — Inline `:chord:`/`:key:`/`:roman:`, `.. song::`, `.. chord-line::`, `.. chord-progression::`, `.. song-include::`, MusicXML/ABC imports, transposition, dual-theme contrast, `.. song-list::` & `.. song-index::`
+  - `doxtr-slice` — Knowledge-base tree inspection, TOML profiles (`meridian-architecture-brief`, `meridian-secops-handout`), compiled `doxtr build --slice` doctree pruning, and standalone Sphinx project export
   - `doxtr-hugo`, `doxtr-asciidoc`, `doxtr-rag`, `doxtr-cli` — Configuration profiles & multi-target builder outputs
 - **Sphinx Ecosystem Extensions**: `sphinx-needs` (`req`, `spec`, `decision`, `risk`, `needtable`, `needflow`, `needpie`), `sphinxcontrib-plantuml` (`_dark.puml` swap), `sphinx-diagrams`, `sphinxcontrib-httpdomain`, `sphinxcontrib-openapi`, `sphinxcontrib-icon`, `sphinx.ext.todo`.
 
@@ -41,4 +42,13 @@ doxtr preview \
   --prefix doxamples-aubergine
 
 doxtr serve --project-dir . --watch
+```
+
+Curate, inspect, build, or export documentation slices from Meridian using the bundled profiles under `slices/`:
+
+```bash
+doxtr-slice tree --depth 4
+doxtr-slice inspect meridian-architecture-brief
+doxtr build --slice meridian-architecture-brief --clean --verify
+doxtr-slice export meridian-architecture-brief --out ./build/exports/meridian-architecture-brief
 ```

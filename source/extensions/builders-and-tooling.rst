@@ -1,11 +1,150 @@
-``doxtr-hugo``, ``doxtr-asciidoc``, ``doxtr-rag`` & ``doxtr-cli``
-=================================================================
+``doxtr-slice``, ``doxtr-hugo``, ``doxtr-asciidoc``, ``doxtr-rag`` & ``doxtr-cli``
+==================================================================================
 
-Beyond custom reStructuredText directives, the Doxtr ecosystem includes builder
-backends for static-site and AsciiDoc pipelines, a dual-store RAG indexer, and
-a unified orchestration CLI. Each section below progresses from a zero-config
-invocation through production-grade configuration covering the full parameter
-surface.
+Beyond custom reStructuredText directives, the Doxtr ecosystem includes a
+curated knowledge-base slicer (``doxtr-slice``), builder backends for
+static-site and AsciiDoc pipelines, a dual-store RAG indexer, and a unified
+orchestration CLI. Each section below progresses from a zero-config invocation
+through production-grade configuration covering the full parameter surface.
+
+``doxtr-slice`` — Curated Documentation Slicer
+----------------------------------------------
+
+Tree Inspection & Single-Command Slice Build
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Inspect the Meridian Platform document/section tree, launch the interactive TUI
+if needed, and compile one of the bundled slice profiles via ``doxtr build
+--slice`` (without editing :file:`conf.py`, thanks to the zero-touch ``-c``
+confdir shim):
+
+.. code-block:: bash
+
+   doxtr-slice tree --depth 4
+   doxtr-slice tui slices/meridian-architecture-brief.toml
+   doxtr build --slice meridian-architecture-brief --clean --verify
+
+Selective Subsections, Virtual Groups & Standalone Export
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Combine cherry-picked subsections across Parts into virtual groups, inspect
+assets and unresolved cross-references beforehand, or export a stripped-down,
+standalone editable Sphinx repository:
+
+.. code-block:: toml
+   :caption: slices/meridian-architecture-brief.toml (Virtual Groups & Section Picking)
+
+   schema_version = 1
+
+   [slice]
+   name = "meridian-architecture-brief"
+   title = "Meridian Platform — Architecture & Diagrams Brief"
+   structure = "custom"
+   copy_source = false
+
+   [links]
+   unresolved = "plain"
+   plain_suffix = " (Meridian full guide)"
+   report = true
+
+   [[group]]
+   id = "visuals"
+   title = "Diagrams & Visuals"
+
+     [[group.include]]
+     target = "extensions/d2"
+     sections = [
+       "minimal-inline-sequence",
+       "sketched-cluster-layout",
+       "interactive-drill-down-architecture-layers-scenarios-steps",
+     ]
+
+     [[group.include]]
+     target = "core/tables-lists-code"
+     sections = ["figures-light-dark-image-swap"]
+     include_intro = false
+
+.. code-block:: bash
+
+   doxtr-slice inspect meridian-architecture-brief
+   doxtr-slice export meridian-architecture-brief --out build/exports/meridian-architecture-brief
+
+Complete TOML Schema & Sphinx Configuration Surface
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Profiles support both ``preserve`` (automatic ancestor reconstruction) and
+``custom`` hierarchies alongside ``auto_include`` / ``external`` / ``error``
+reference policies, subtractive ``[[exclude]]`` rules, theme/LaTeX overrides,
+``doxtr.toml`` ``[slices]`` discovery, and explicit ``slice_*`` Sphinx values:
+
+.. code-block:: toml
+   :caption: Complete doxtr-slice TOML Profile Schema (schema_version = 1)
+
+   schema_version = 1
+
+   [slice]
+   name = "meridian-secops-handout"
+   title = "Meridian Platform — SecOps & Delivery Handout"
+   subtitle = "Vulnerability Posture, Delivery Timelines & Service Ledger"
+   author = "Meridian Engineering"
+   version = "1.4.0"
+   copyright = "2026, Meridian Engineering"
+   structure = "preserve"                # "preserve" | "custom"
+   include_intro = true
+   preserve_section_nesting = true
+   include_ancestor_body = true
+   replace_root_body = true
+   copy_source = false                   # omit raw _sources/ by default
+   preface = "Focused operational handout from Meridian Platform."
+
+   [links]
+   unresolved = "auto_include"           # "plain" | "external" | "auto_include" | "warn" | "error"
+   base_url = "https://docs.example.com/meridian/"
+   plain_suffix = " (full guide)"
+   auto_include_depth = 1
+   report = true
+
+   [output]
+   html_theme = "doxtr_atlas"
+   epub_theme = "doxtr_epub_atlas"
+   latex_toplevel_sectioning = "auto"    # "auto" | "part" | "chapter" | "section"
+   latex_name = "meridian-secops-handout"
+
+   [[group]]
+   id = "security"
+   title = "Security & Posture"
+   preface = "Operational findings and coverage tables."
+
+     [[group.include]]
+     target = "extensions/secops"
+     include_children = true
+     include_intro = true
+
+   [[include]]
+   target = "extensions/roadmap"
+   sections = ["minimal-inline-timeline"]
+   exclude_sections = ["workbooks-opendocument-sheets-and-custom-delimiters"]
+   title = "Delivery Timeline"
+
+   [[exclude]]
+   target = "showcase"
+
+.. code-block:: python
+   :caption: conf.py / doxtr.toml Slice Configuration Surface
+
+   # conf.py (optional if invoked directly via sphinx-build -D slice_config=...)
+   extensions = ["doxtr_slice"]
+   slice_config = "slices/meridian-architecture-brief.toml"
+   slice_report_path = ""
+   slice_fallback_catalog = "_slice_fallback_catalog.json"
+   slice_fallback_policy = "plain"
+   slice_fallback_base_url = "https://docs.example.com/meridian/"
+   slice_fallback_plain_suffix = " (Meridian full guide)"
+
+   # doxtr.toml
+   # [slices]
+   # directory = "slices"
+   # build_subdir = "slices"
 
 ``doxtr-hugo`` — Static Site Builder
 ------------------------------------
@@ -207,17 +346,22 @@ generating stamped staging artifacts.
 .. code-block:: bash
 
    doxtr info
+   doxtr build --clean --verify
    doxtr test --watermark
 
-Targeted Dry Runs and Theme Preview Server
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Targeted Dry Runs, Slice Builds and Theme Preview Server
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-During active authoring, flags scope builds cleanly to HTML or PDF, preview
-alternating themes and color schemes locally, and enable live rebuild watching.
+During active authoring, flags scope builds cleanly to HTML, PDF, or curated
+``doxtr-slice`` profiles, preview alternating themes and color schemes locally,
+and enable live rebuild watching.
 
 .. code-block:: bash
 
    doxtr info --project-dir . --config doxtr.toml --json
+   doxtr build --slice meridian-architecture-brief --clean --verify
+   doxtr clean --slice meridian-architecture-brief
+   doxtr serve --slice meridian-architecture-brief --watch --port 8008
    doxtr test --dry-run --skip-confluence --watermark-text "RC-REVIEW"
    doxtr serve --theme atlas --scheme dark --watch --port 8080
 

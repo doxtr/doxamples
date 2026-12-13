@@ -1,0 +1,36 @@
+schema_version = 1
+
+[slice]
+name = "meridian-secops-handout"
+title = "Meridian Platform — SecOps & Delivery Handout"
+subtitle = "Vulnerability Posture, Delivery Timelines & Service Ledger"
+author = "Meridian Engineering"
+version = "1.4.0"
+structure = "preserve"
+include_intro = true
+preserve_section_nesting = true
+include_ancestor_body = true
+replace_root_body = true
+copy_source = false
+preface = "Focused operational handout extracting the Meridian SecOps posture boards, delivery timeline, and core service ledger."
+
+[links]
+unresolved = "plain"
+report = true
+
+[output]
+latex_toplevel_sectioning = "auto"
+
+[[include]]
+target = "extensions/secops"
+
+[[include]]
+target = "extensions/roadmap"
+sections = [
+  "minimal-inline-timeline",
+  "calendar-windows-collision-control-legends-and-reference-appendices",
+]
+
+[[include]]
+target = "extensions/smart-table"
+sections = ["inline-service-matrices"]
