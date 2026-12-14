@@ -13,8 +13,8 @@ from docutils.parsers.rst import Directive
 project = "Meridian Platform"
 copyright = "2026, Meridian Engineering"
 author = "Meridian Engineering"
-version = "1.5.1"
-release = "1.5.1"
+version = "1.5.3"
+release = "1.5.3"
 
 language = "en"
 numfig = True
@@ -242,7 +242,17 @@ needs_fields = {
         "description": "External reference",
         "schema": {"type": "string"},
         "nullable": True,
-    }
+    },
+    "duration": {
+        "description": "Estimated task duration in days (used by needgantt)",
+        "schema": {"type": "integer"},
+        "nullable": True,
+    },
+    "completion": {
+        "description": "Completion percentage 0-100 (used by needgantt)",
+        "schema": {"type": "integer"},
+        "nullable": True,
+    },
 }
 
 # ---------------------------------------------------------------------------
