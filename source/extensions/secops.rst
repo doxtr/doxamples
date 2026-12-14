@@ -15,8 +15,16 @@ Live prose telemetry resolves directly against the security ledger via
 mean TTF :secops:`metric:ttf_avg_days` days), including :secops:`CVE-2027-0412`.
 
 .. secops-filter-bar:: Interactive SAFe Scope Filters
-   :facets: vs,art,team,target,priority,state,pi
+   :facets: vs,art,team,target,category,kev,priority,severity,status,state,pi
    :scope: meridian
+
+Active Findings Dashboard (``Type + KEV``)
+------------------------------------------
+
+.. secops-active-findings:: Ongoing Security Findings (Type + KEV)
+   :group-by: type-kev
+   :scope: meridian
+   :today: 2027-02-15
 
 .. secops-app-health:: Meridian Application Health
    :scope: meridian
