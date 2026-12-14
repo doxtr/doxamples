@@ -101,7 +101,7 @@ jobs:
                   "doxtr-doto>=0.5.1" \
                   "doxtr-music>=0.2.1" \
                   "doxtr-secops>=0.3.0" \
-                  "doxtr-prez>=0.1.0" \
+                  "doxtr-prez>=0.1.1" \
                   "doxtr-slice[cli]>=0.1.0"
               fi
 
