@@ -13,4 +13,5 @@ Doxtr Extensions
    drawio
    doto
    music
+   prez
    builders-and-tooling

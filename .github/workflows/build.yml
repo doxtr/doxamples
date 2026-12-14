@@ -14,9 +14,10 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.USE_SELF_HOSTED == 'true' && 'self-hosted-amd64' || 'ubuntu-latest' }}
     steps:
       - name: Free disk space
+        if: ${{ vars.USE_SELF_HOSTED != 'true' }}
         uses: jlumbroso/free-disk-space@v1.3.1
         with:
           tool-cache: false
@@ -82,6 +83,7 @@ jobs:
                   "git+https://github.com/doxtr/doxtr-doto-dev.git@main" \
                   "git+https://github.com/doxtr/doxtr-music-dev.git@main" \
                   "git+https://github.com/doxtr/doxtr-secops-dev.git@main" \
+                  "git+https://github.com/doxtr/doxtr-prez-dev.git@main" \
                   "git+https://github.com/doxtr/doxtr-slice-dev.git@main"
               else
                 pip uninstall -y doxtr-html-theme-core doxtr-pdf-theme-core doxtr-epub-theme-core doxtr-html-theme-aubergine doxtr-pdf-theme-aubergine doxtr-epub-theme-aubergine 2>/dev/null || true
@@ -99,6 +101,7 @@ jobs:
                   "doxtr-doto>=0.5.1" \
                   "doxtr-music>=0.2.1" \
                   "doxtr-secops>=0.3.0" \
+                  "doxtr-prez>=0.1.0" \
                   "doxtr-slice[cli]>=0.1.0"
               fi
 
@@ -128,6 +131,7 @@ jobs:
               doxtr-slice inspect --project-dir . meridian-secops-handout
 
               test -s build/html/showcase.html
+              test -s build/html/extensions/prez.html
               test -s build/latex/doxamples-light.pdf
               test -s build/latex/doxamples-dark.pdf
               test -s build/epub/doxamples.epub

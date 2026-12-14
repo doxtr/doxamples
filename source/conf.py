@@ -13,8 +13,8 @@ from docutils.parsers.rst import Directive
 project = "Meridian Platform"
 copyright = "2026, Meridian Engineering"
 author = "Meridian Engineering"
-version = "1.4.0"
-release = "1.4.0"
+version = "1.5.0"
+release = "1.5.0"
 
 language = "en"
 numfig = True
@@ -43,6 +43,7 @@ _has_secops = (
     importlib.util.find_spec("doxtr_secops") is not None
     and importlib.util.find_spec("doxtr_data_core") is not None
 )
+_has_prez = importlib.util.find_spec("doxtr_prez") is not None
 _enable_rag = os.environ.get("DOXAMPLES_ENABLE_RAG", "").strip().lower() in {
     "1",
     "true",
@@ -78,6 +79,9 @@ extensions.extend(
         "doxtr_music",
     ]
 )
+
+if _has_prez:
+    extensions.append("doxtr_prez")
 
 if _enable_rag:
     extensions.append("doxtr_rag")
@@ -394,6 +398,40 @@ def _fallback_secops_role(name, rawtext, text, lineno, inliner, options=None, co
     return [nodes.literal("", text)], []
 
 
+class _FallbackPrezDirective(Directive):
+    """Graceful fallback placeholder when doxtr_prez is absent in older Reactor builds."""
+
+    required_arguments = 0
+    optional_arguments = 1
+    final_argument_whitespace = True
+    has_content = True
+    option_spec = {
+        k: (lambda x: x)
+        for k in (
+            "id", "name", "file", "author", "subtitle", "aspect-ratio",
+            "transition", "transition-speed", "background-transition",
+            "theme", "color-scheme", "font-body", "font-heading", "font-mono",
+            "controls", "progress", "slide-number", "show-notes", "pdf-mode",
+            "pdf-columns", "confluence-style", "height", "class", "caption",
+            "layout", "background-image", "background-video", "background-color",
+            "background-gradient", "background-size", "background-position",
+            "background-opacity", "background-overlay", "auto-animate",
+        )
+    }
+
+    def run(self) -> list[nodes.Node]:
+        title = self.arguments[0] if self.arguments else "Presentation"
+        note = nodes.note()
+        note += nodes.paragraph(
+            text=f"[Preview placeholder: install doxtr-prez to render '{title}' live.]"
+        )
+        return [note]
+
+
+def _fallback_prez_role(name, rawtext, text, lineno, inliner, options=None, content=None):
+    return [nodes.literal("", text)], []
+
+
 def setup(app: Any) -> dict[str, Any]:
     """Configure fallback directives when optional packages are not present."""
     if _has_smart_table:
@@ -421,6 +459,28 @@ def setup(app: Any) -> dict[str, Any]:
         ):
             app.add_directive(name, _FallbackSecopsDirective)
         app.add_role("secops", _fallback_secops_role)
+
+    if not _has_prez:
+        for name in (
+            "presentation",
+            "deck",
+            "prez",
+            "slide",
+            "slide-diagram",
+            "zoom-step",
+            "slide-video",
+            "slide-audio",
+            "slide-youtube",
+            "slide-columns",
+            "slide-column",
+            "slide-box",
+            "fragment",
+            "notes",
+            "slide-text",
+        ):
+            app.add_directive(name, _FallbackPrezDirective)
+        for role_name in ("slide-fx", "prez-link", "prez"):
+            app.add_role(role_name, _fallback_prez_role)
 
     if importlib.util.find_spec("doxtr_data_core") is None:
         from docutils.parsers.rst import directives as _rst_directives
